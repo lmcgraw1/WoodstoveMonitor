@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Temperature History · Wood Stove Monitor</title><link rel="stylesheet" href="/style.css?v=2"></head>
+<body><main>
+<header><h1>Temperature history</h1></header>
+<nav class="nav"><a href="/">Dashboard</a><a href="/history.html" aria-current="page">Temperature history</a></nav>
+<section><h2>Stove temperature</h2>
+<div class="actions range" role="group" aria-label="History range">
+<button data-range="5m" aria-pressed="true">5 minutes</button>
+<button data-range="1h" aria-pressed="false">1 hour</button>
+<button data-range="24h" aria-pressed="false">24 hours</button>
+<button data-range="7d" aria-pressed="false">7 days</button>
+<button data-range="30d" aria-pressed="false">30 days</button>
+</div>
+<p id="history-status" role="status">Loading history…</p>
+<canvas id="chart" aria-label="Temperature graph in degrees Fahrenheit" role="img"></canvas>
+<small id="legend"></small>
+</section>
+<section class="grid">
+<article>Minimum<strong id="minimum">—</strong></article>
+<article>Maximum<strong id="maximum">—</strong></article>
+<article>Average<strong id="average">—</strong></article>
+<article>Valid readings<strong id="count">—</strong></article>
+</section>
+<small>History is recorded approximately every 30 seconds and retained for 30 days. Empty periods indicate missing data, not zero temperature.</small>
+</main><script src="/history.js?v=2"></script></body></html>

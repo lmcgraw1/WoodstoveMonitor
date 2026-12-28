@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wood Stove Monitor</title>
+<link rel="stylesheet" href="/style.css?v=3">
+<main>
+    <header>
+        <div><small>LOCAL HOME MONITOR</small>
+            <h1>Wood stove</h1>
+        </div><span id="connection">Connecting…</span>
+    </header>
+    <nav class="nav"><a href="/" aria-current="page">Dashboard</a><a href="/history.html">Temperature history</a></nav>
+    <p id="banner" role="status">Waiting for readings</p>
+    <section class="grid">
+        <article>Stove temperature<strong id="stove">—</strong></article>
+        <article>Room temperature<strong id="room">—</strong></article>
+        <article>Humidity<strong id="humidity">—</strong></article>
+        <article>Temperature trend<strong id="rate">—</strong></article>
+    </section>
+    <section>
+        <h2>Temperature outlook</h2>
+        <p id="eta">Estimated time to threshold: —</p>
+        <a href="/history.html">View temperature history</a>
+    </section>
+    <section>
+        <h2>Controls</h2>
+        <div class="actions"><button data-action="acknowledge">Acknowledge</button><button
+                data-action="pause">Pause</button><button data-action="resume">Resume</button><button
+                data-action="test-led">Test LEDs</button></div>
+    </section>
+    <section>
+        <h2>Settings</h2>
+        <form id="settings"><label>Warning (°F)<input id="warning" type="number" step="any" required></label><label>Critical
+                (°F)<input id="critical" type="number" step="any" required></label><label>Alert delay (seconds)<input id="delay"
+                    type="number" min="0" max="3600" required></label><label>LED brightness (%)<input id="brightness"
+                    type="number" min="5" max="100" required></label><label><input id="enabled" type="checkbox">
+                Monitoring enabled</label><label><input id="buzzer" type="checkbox"> Audible alert</label><button>Save
+                settings</button></form>
+        <p id="message" role="status"></p>
+    </section>
+    <section>
+        <h2>Phone notifications</h2>
+        <form id="notifications">
+            <label><input id="notify_warning" type="checkbox"> Low temperature</label>
+            <label><input id="notify_critical" type="checkbox"> Critical low temperature</label>
+            <label><input id="notify_recovery" type="checkbox"> Temperature recovered</label>
+            <label><input id="notify_fault" type="checkbox"> Sensor failure</label>
+            <button id="save-notifications">Save notification settings</button>
+        </form>
+        <div class="actions spaced"><button id="test-notification" type="button">Send test notification</button></div>
+        <p id="notification-message" role="status"></p>
+        <small>Test notifications bypass the event toggles. Automatic notifications follow the monitoring pause setting.</small>
+    </section>
+    <section>
+        <h2>System health</h2>
+        <dl class="health">
+            <dt>Stove sensor</dt><dd id="sensor-health">—</dd>
+            <dt>Last successful reading</dt><dd id="last-reading">—</dd>
+            <dt>Service uptime</dt><dd id="uptime">—</dd>
+            <dt>ntfy status</dt><dd id="ntfy-health">—</dd>
+            <dt>Last accepted notification</dt><dd id="last-notification">—</dd>
+        </dl>
+        <h3>Raspberry Pi resources</h3>
+        <div class="resource-grid">
+            <div class="resource"><span>CPU temperature</span><strong id="cpu-temp">—</strong><small id="cpu-temp-c">—</small></div>
+            <div class="resource"><span>CPU utilization</span><strong id="cpu-load">—</strong><progress id="cpu-meter" max="100" aria-label="CPU utilization"></progress><small id="cpu-note">All CPU cores</small></div>
+            <div class="resource"><span>RAM usage</span><strong id="ram-load">—</strong><progress id="ram-meter" max="100" aria-label="RAM usage"></progress><small id="ram-detail">—</small></div>
+            <div class="resource"><span>Disk usage</span><strong id="disk-load">—</strong><progress id="disk-meter" max="100" aria-label="Disk usage"></progress><small id="disk-detail">—</small></div>
+        </div>
+        <p id="diag">—</p><small>Convenience monitor only.</small>
+    </section>
+</main>
+<script src="/script.js?v=3"></script>
+
+</html>
